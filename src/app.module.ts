@@ -2,8 +2,9 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { getDatabaseConfig } from './config/database.config';
-import { DevicesModule } from './modules/devices/devices.module';
 import { TelemetryModule } from './modules/telemetry/telemetry.module';
+import { AnalyticsModule } from './modules/analytics/analytics.module';
+import { DevicesModule } from './modules/devices/devices.module';
 import { CreatePartitionedHistoryTables1000000000001 } from './migrations/1-CreatePartitionedHistoryTables';
 
 @Module({
@@ -17,8 +18,9 @@ import { CreatePartitionedHistoryTables1000000000001 } from './migrations/1-Crea
         migrationsRun: true,
       }),
     }),
-    DevicesModule,
     TelemetryModule,
+    AnalyticsModule,
+    DevicesModule,
   ],
 })
 export class AppModule {}
