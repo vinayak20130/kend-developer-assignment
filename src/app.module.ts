@@ -5,6 +5,7 @@ import { getDatabaseConfig } from './config/database.config';
 import { TelemetryModule } from './modules/telemetry/telemetry.module';
 import { AnalyticsModule } from './modules/analytics/analytics.module';
 import { DevicesModule } from './modules/devices/devices.module';
+import { SeedModule } from './common/seed/seed.module';
 import { CreatePartitionedHistoryTables1000000000001 } from './migrations/1-CreatePartitionedHistoryTables';
 
 @Module({
@@ -21,6 +22,7 @@ import { CreatePartitionedHistoryTables1000000000001 } from './migrations/1-Crea
     TelemetryModule,
     AnalyticsModule,
     DevicesModule,
+    SeedModule,
   ],
 })
 export class AppModule {}
